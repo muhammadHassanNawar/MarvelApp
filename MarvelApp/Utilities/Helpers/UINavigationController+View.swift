@@ -12,7 +12,7 @@ extension View {
     var rootView: UINavigationController {
         let navigationController: UINavigationController = .init()
         let rootView = self.navigationController(navigationController)
-        navigationController.setViewControllers([RootHostingController(rootView: rootView)], animated: true)
+        navigationController.setViewControllers([HostingController(rootView: rootView)], animated: true)
         
         return navigationController
     }

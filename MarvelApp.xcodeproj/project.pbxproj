@@ -23,7 +23,6 @@
 		B31B2BC12966E705006E21FD /* BaseSharedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31B2BAF2966E704006E21FD /* BaseSharedViewModel.swift */; };
 		B31B2BC22966E705006E21FD /* DisposeObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31B2BB02966E704006E21FD /* DisposeObject.swift */; };
 		B31B2BC32966E705006E21FD /* AlertItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31B2BB12966E704006E21FD /* AlertItem.swift */; };
-		B31B2BC52966E705006E21FD /* RootHostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31B2BB42966E704006E21FD /* RootHostingController.swift */; };
 		B31B2BC62966E705006E21FD /* MainRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31B2BB52966E704006E21FD /* MainRouter.swift */; };
 		B31B2BC72966E705006E21FD /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31B2BB62966E704006E21FD /* Router.swift */; };
 		B31B2BC82966E705006E21FD /* HostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31B2BB72966E704006E21FD /* HostingController.swift */; };
@@ -118,7 +117,6 @@
 		B31B2BAF2966E704006E21FD /* BaseSharedViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BaseSharedViewModel.swift; sourceTree = "<group>"; };
 		B31B2BB02966E704006E21FD /* DisposeObject.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DisposeObject.swift; sourceTree = "<group>"; };
 		B31B2BB12966E704006E21FD /* AlertItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AlertItem.swift; sourceTree = "<group>"; };
-		B31B2BB42966E704006E21FD /* RootHostingController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RootHostingController.swift; sourceTree = "<group>"; };
 		B31B2BB52966E704006E21FD /* MainRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainRouter.swift; sourceTree = "<group>"; };
 		B31B2BB62966E704006E21FD /* Router.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
 		B31B2BB72966E704006E21FD /* HostingController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HostingController.swift; sourceTree = "<group>"; };
@@ -299,7 +297,6 @@
 		B31B2BB32966E704006E21FD /* Router */ = {
 			isa = PBXGroup;
 			children = (
-				B31B2BB42966E704006E21FD /* RootHostingController.swift */,
 				B31B2BB52966E704006E21FD /* MainRouter.swift */,
 				B31B2BB62966E704006E21FD /* Router.swift */,
 				B31B2BB72966E704006E21FD /* HostingController.swift */,
@@ -834,7 +831,6 @@
 				B31B2BBF2966E705006E21FD /* BaseNavigationView.swift in Sources */,
 				B3C8F9C629686FB100407DC1 /* RoundedCorner.swift in Sources */,
 				B3C8F9822966EFD700407DC1 /* SeriesUseCaseContract.swift in Sources */,
-				B31B2BC52966E705006E21FD /* RootHostingController.swift in Sources */,
 				B3C8F9BD29686DBC00407DC1 /* BaseView.swift in Sources */,
 				B3C8F9772966EFD700407DC1 /* HomeService.swift in Sources */,
 				B3C8F9D029687B2200407DC1 /* SafeArea+Helpers.swift in Sources */,
