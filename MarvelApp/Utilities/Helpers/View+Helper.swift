@@ -50,6 +50,23 @@ extension View {
             self
         }
     }
+    
+    @ViewBuilder
+    func overlay(
+        when condition: Bool,
+        using color: Color
+    ) -> some View {
+        if condition {
+            ZStack(alignment: .bottom) {
+                color
+                    .edgesIgnoringSafeArea(.top)
+                
+                self
+            }
+        } else {
+            self
+        }
+    }
 }
 
 private extension Shape {

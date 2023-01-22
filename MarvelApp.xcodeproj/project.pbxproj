@@ -309,7 +309,6 @@
 			children = (
 				B3C8F99B296866A900407DC1 /* Constants */,
 				B3C8F9962966F16800407DC1 /* Modifiers */,
-				B31B2BD92966EA38006E21FD /* Reusable Components */,
 				B31B2BA92966E704006E21FD /* BaseComponent */,
 				B31B2BD02966E7B2006E21FD /* UIApplication+Helpers.swift */,
 				B31B2BCE2966E7B2006E21FD /* UINavigationController+Helpers.swift */,
@@ -335,13 +334,6 @@
 				B36F4BBC2972BE480032F072 /* Launch Screen.storyboard */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		B31B2BD92966EA38006E21FD /* Reusable Components */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Reusable Components";
 			sourceTree = "<group>";
 		};
 		B33074D3296B0B2400CB82EA /* Helper Views */ = {

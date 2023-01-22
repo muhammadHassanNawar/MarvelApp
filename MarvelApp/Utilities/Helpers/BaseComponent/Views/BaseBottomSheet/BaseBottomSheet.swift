@@ -62,7 +62,7 @@ struct BaseBottomSheet<Content: View>: View {
         .edgesIgnoringSafeArea(.bottom)
         .overlay(
             when: opacity > .zero,
-            Color.Core.text_01.opacity(opacity)
+            using: Color.Core.text_01.opacity(opacity)
         )
         .onTapGesture {
             if isDismissible { closeAction?() }
