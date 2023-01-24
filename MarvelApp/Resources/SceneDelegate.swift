@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private let router: MainRouter = .shared
     static var shared: SceneDelegate {
         guard let delegate = UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate

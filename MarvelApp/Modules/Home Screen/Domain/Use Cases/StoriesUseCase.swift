@@ -7,7 +7,7 @@
 
 import Combine
 
-class StoriesUseCase: StoriesUseCaseContract {
+final class StoriesUseCase: StoriesUseCaseContract {
     // MARK: - PROPERTIES
     let repo: HomeRepositoryContract
     

@@ -34,6 +34,7 @@ final class HomeViewModel: HomeViewModelContract {
     @Published private(set) var seriesState: ViewModelState = .idle
     
     @Published var currentIndex: Int = .zero
+    
     // MARK: - INIT
     init(comicsUseCase: ComicsUseCaseContract = ComicsUseCase(),
          eventsUseCase: EventsUseCaseContract = EventsUseCase(),
@@ -78,7 +79,7 @@ private extension HomeViewModel {
     
     func loadComics() {
         comicsState = .loading
-        comicsUseCase.execute(searchKey: .empty, offset: 0) { [weak self] (result, errorMessage) in
+        comicsUseCase.execute(searchKey: .empty, offset: .zero) { [weak self] (result, errorMessage) in
             guard let self = self else { return }
             if let result = result {
                 self.comicsState = .successful
@@ -91,7 +92,7 @@ private extension HomeViewModel {
     
     func loadSeries() {
         seriesState = .loading
-        seriesUseCase.execute(searchKey: .empty, offset: 0) { [weak self] (result, errorMessage) in
+        seriesUseCase.execute(searchKey: .empty, offset: .zero) { [weak self] (result, errorMessage) in
             guard let self = self else { return }
             if let result = result {
                 self.seriesState = .successful
@@ -104,7 +105,7 @@ private extension HomeViewModel {
     
     func loadEvents() {
         eventsState = .loading
-        eventsUseCase.execute(searchKey: .empty, offset: 0) { [weak self] (result, errorMessage) in
+        eventsUseCase.execute(searchKey: .empty, offset: .zero) { [weak self] (result, errorMessage) in
             guard let self = self else { return }
             if let result = result {
                 self.eventsState = .successful
@@ -117,7 +118,7 @@ private extension HomeViewModel {
     
     func loadStories() {
         storiesState = .loading
-        storiesUseCase.execute(searchKey: .empty, offset: 0) { [weak self] (result, errorMessage) in
+        storiesUseCase.execute(searchKey: .empty, offset: .zero) { [weak self] (result, errorMessage) in
             guard let self = self else { return }
             if let result = result {
                 self.storiesState = .successful
@@ -130,7 +131,7 @@ private extension HomeViewModel {
     
     func loadCharacters() {
         charactersState = .loading
-        charactersUseCase.execute(searchKey: .empty, offset: 0) { [weak self] (result, errorMessage) in
+        charactersUseCase.execute(searchKey: .empty, offset: .zero) { [weak self] (result, errorMessage) in
             guard let self = self else { return }
             if let result = result {
                 self.charactersState = .successful

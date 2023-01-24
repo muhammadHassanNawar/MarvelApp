@@ -7,7 +7,7 @@
 
 import Combine
 
-class EventsUseCase: EventsUseCaseContract {
+final class EventsUseCase: EventsUseCaseContract {
     // MARK: - PROPERTIES
     let repo: HomeRepositoryContract
     

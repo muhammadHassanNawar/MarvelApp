@@ -17,7 +17,7 @@ public enum Constants {
 }
 
 // MARK: - ImageSlideshow
-enum HomeItemStyle: Int, Codable {
+enum HomeItemStyle: Int {
     case circle = 1
     case square = 2
     case verticalRectangle = 3

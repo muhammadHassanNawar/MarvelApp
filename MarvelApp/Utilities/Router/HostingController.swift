@@ -11,7 +11,7 @@ import SwiftUI
 //
 /// Custom UIHostingController to override preferredStatusBarStyle
 ///
-class HostingController<Content>: UIHostingController<Content> where Content: View {
+final class HostingController<Content>: UIHostingController<Content> where Content: View {
     private var internalStyle = UIStatusBarStyle.default
     @objc override dynamic var preferredStatusBarStyle: UIStatusBarStyle {
         get { internalStyle }
@@ -32,7 +32,7 @@ class HostingController<Content>: UIHostingController<Content> where Content: Vi
     }
 }
 
-class LocalStatusBarStyle {
+final class LocalStatusBarStyle {
     var getter: () -> UIStatusBarStyle = { .default }
     var setter: (UIStatusBarStyle) -> Void = { _ in }
     
