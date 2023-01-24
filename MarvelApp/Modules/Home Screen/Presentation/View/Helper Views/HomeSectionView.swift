@@ -30,7 +30,6 @@ where Model: HomeItemRepresentable {
                     HStack {
                         ForEach(items) { item in
                             Button {
-                                debugPrint(item.id)
                                 onSelect(item)
                             } label: {
                                 itemView(with: item)

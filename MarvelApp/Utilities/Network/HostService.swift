@@ -9,14 +9,14 @@ import UIKit
 
 struct HostService {
     static func getBaseURL() -> String {
-        return "https://gateway.marvel.com/v1/public"
+        return APIConstants.baseUrl.rawValue
     }
     static var headers: [String: String] { [:] }
     
     static var extraParameters: [String: AnyObject] {
-        ["hash": "b50f65495419aca4c025403d7ef70a0e",
-         "apikey": "7d94e84bcd551a305b50d27409313edf",
-         "ts": 0
+        [APIConstants.hash.rawValue: APIConstants.hashKeyValue.rawValue,
+         APIConstants.apiKey.rawValue: APIConstants.apiKeyValue.rawValue,
+         APIConstants.tsKey.rawValue: 0
         ] as [String: AnyObject]
     }
 }

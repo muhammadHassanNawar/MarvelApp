@@ -63,7 +63,6 @@ struct SelectableItemView: View {
             RoundedRectangle(cornerRadius: Dimensions.SelectableItemView.cornerRadius).fill(LinearGradient.gradient_01)
         )
         .onTapGesture {
-            print(self.icon)
             onTap()
         } //: TapGesture
     }
