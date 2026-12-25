@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CatalogAPI</key>
+	<dict>
+		<key>BaseURL</key>
+		<string></string>
+		<key>Hash</key>
+		<string></string>
+		<key>PublicKey</key>
+		<string></string>
+		<key>Timestamp</key>
+		<string></string>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>launch_background</string>
+		<key>UIImageName</key>
+		<string>logo_mark</string>
+	</dict>
+</dict>
+</plist>

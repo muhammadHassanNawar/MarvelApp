@@ -1,0 +1,200 @@
+[
+  {
+    "id": 5000,
+    "title": "Origin of Spider-Man",
+    "description": "A spider bite changes a teenager's life.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/620-spider-man",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5001,
+    "title": "The Coming of Galactus",
+    "description": "A herald arrives, and his master follows.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/273-galactus",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5002,
+    "title": "The Dark Phoenix Saga",
+    "description": "The X-Men face the power of the Phoenix.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/196-cyclops",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5003,
+    "title": "Days of Future Past",
+    "description": "A warning from a grim future.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/185-colossus",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5004,
+    "title": "Demon in a Bottle",
+    "description": "Tony Stark confronts his drinking.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/346-iron-man",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5005,
+    "title": "Born Again",
+    "description": "Kingpin learns Daredevil's identity.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/201-daredevil",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5006,
+    "title": "The Night Gwen Stacy Died",
+    "description": "A turning point for Spider-Man.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/299-green-goblin",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5007,
+    "title": "Kraven's Last Hunt",
+    "description": "Kraven sets out to prove himself.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/395-kraven-the-hunter",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5008,
+    "title": "Weapon X",
+    "description": "How Wolverine got his metal skeleton.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/717-wolverine",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5009,
+    "title": "Planet Hulk",
+    "description": "The Hulk is stranded on a gladiator world.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/332-hulk",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5010,
+    "title": "Winter Soldier",
+    "description": "A ghost from Captain America's past.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/714-winter-soldier",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5011,
+    "title": "Extremis",
+    "description": "New technology redefines Iron Man.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/346-iron-man",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5012,
+    "title": "God Loves, Man Kills",
+    "description": "The X-Men confront organized hatred.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/527-professor-x",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5013,
+    "title": "The Trial of Galactus",
+    "description": "Reed Richards answers for a choice.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/456-mister-fantastic",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5014,
+    "title": "Old Man Logan",
+    "description": "An aged Wolverine crosses a fallen America.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/717-wolverine",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5015,
+    "title": "Silver Surfer: Parable",
+    "description": "The Surfer challenges a false prophet.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/598-silver-surfer",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5016,
+    "title": "Marvels",
+    "description": "The age of heroes seen from street level.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/658-thing",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5017,
+    "title": "Welcome Back, Frank",
+    "description": "The Punisher returns to New York.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/530-punisher",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5018,
+    "title": "The Surtur Saga",
+    "description": "Asgard faces a fire giant's war.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/498-odin",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5019,
+    "title": "Triumph and Torment",
+    "description": "Doom and Strange journey to the underworld.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/222-doctor-doom",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5020,
+    "title": "Annihilation: Nova",
+    "description": "Richard Rider carries the Nova Corps alone.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/496-nova",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 5021,
+    "title": "Spider-Verse",
+    "description": "Spider-heroes of many worlds unite.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/619-spider-gwen",
+      "extension": "jpg"
+    }
+  }
+]

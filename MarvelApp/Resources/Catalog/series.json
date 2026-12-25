@@ -1,0 +1,200 @@
+[
+  {
+    "id": 4000,
+    "title": "The Amazing Spider-Man",
+    "description": "Spider-Man's long-running flagship title.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/620-spider-man",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4001,
+    "title": "Uncanny X-Men",
+    "description": "The X-Men's flagship title for decades.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/196-cyclops",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4002,
+    "title": "Astonishing X-Men",
+    "description": "A celebrated 2004 relaunch of the team.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/75-beast",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4003,
+    "title": "New X-Men",
+    "description": "An early-2000s reinvention of the school.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/527-professor-x",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4004,
+    "title": "Fantastic Four",
+    "description": "The adventures of Marvel's first family.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/456-mister-fantastic",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4005,
+    "title": "The Avengers",
+    "description": "Earth's heroes assembled, issue after issue.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/149-captain-america",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4006,
+    "title": "New Avengers",
+    "description": "A new line-up forms after a breakout.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/251-falcon",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4007,
+    "title": "The Invincible Iron Man",
+    "description": "Tony Stark's armored adventures.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/346-iron-man",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4008,
+    "title": "Captain America",
+    "description": "Steve Rogers across many eras.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/149-captain-america",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4009,
+    "title": "The Incredible Hulk",
+    "description": "Bruce Banner on the run.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/332-hulk",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4010,
+    "title": "Immortal Hulk",
+    "description": "A horror-tinged take on the Hulk.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/332-hulk",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4011,
+    "title": "Daredevil",
+    "description": "Crime stories from Hell's Kitchen.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/201-daredevil",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4012,
+    "title": "Black Panther",
+    "description": "T'Challa and the nation of Wakanda.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/106-black-panther",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4013,
+    "title": "Doctor Strange",
+    "description": "Tales of magic and other dimensions.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/226-doctor-strange",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4014,
+    "title": "Guardians of the Galaxy",
+    "description": "Misfits who protect the galaxy.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/630-star-lord",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4015,
+    "title": "Moon Knight",
+    "description": "The many identities of Marc Spector.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/470-moon-knight",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4016,
+    "title": "Black Widow",
+    "description": "Espionage with Natasha Romanoff.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/107-black-widow",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4017,
+    "title": "She-Hulk",
+    "description": "Courtroom drama and super heroics.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/589-she-hulk",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4018,
+    "title": "Ultimate Spider-Man",
+    "description": "A modern retelling of Peter Parker's early days.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/620-spider-man",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4019,
+    "title": "Silver Surfer",
+    "description": "Cosmic travels with Norrin Radd.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/598-silver-surfer",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4020,
+    "title": "Punisher MAX",
+    "description": "A mature-readers take on Frank Castle.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/530-punisher",
+      "extension": "jpg"
+    }
+  },
+  {
+    "id": 4021,
+    "title": "Quicksilver: No Surrender",
+    "description": "Pietro races through a world frozen in time.",
+    "thumbnail": {
+      "path": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/536-quicksilver",
+      "extension": "jpg"
+    }
+  }
+]
