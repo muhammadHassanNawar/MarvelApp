@@ -1,28 +1,27 @@
 <p align="center">
-  <img src="MarvelApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="120" alt="Comicverse app icon">
+  <img src="MarvelApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="120" alt="Hallwander app icon">
 </p>
 
-<h1 align="center">Comicverse</h1>
+<h1 align="center">Hallwander</h1>
 
-An iOS app for browsing and searching Marvel characters, comics, events, series and stories. It is a sample project for **MVVM with Clean Architecture**, built with **SwiftUI** and **Combine**.
+An iOS app for exploring the open collection of the Art Institute of Chicago: artworks, artists, exhibitions, galleries and places. It is a sample project for **MVVM with Clean Architecture**, built with **SwiftUI** and **Combine**.
 
-## Screenshots
+Hallwander is an independent project. It is not an official app of the Art Institute of Chicago and is not endorsed by it.
 
-| Home | Browse a type | Search | Choose a type | Details |
-|:---:|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/01-home.png" width="170" alt="Home screen"> | <img src="docs/screenshots/03-browse.png" width="170" alt="Browsing characters"> | <img src="docs/screenshots/04-search.png" width="170" alt="Search results"> | <img src="docs/screenshots/05-types.png" width="170" alt="Type picker"> | <img src="docs/screenshots/02-details.png" width="170" alt="Details screen"> |
+> This version is work in progress. The project, target and module are still named `MarvelApp`, from an older version of this app. Screenshots will follow with the final design.
 
 ## Features
 
-- Home screen with one row per type. Each row loads, fails and retries on its own.
+- Home screen with featured artworks and one row per type. Each row loads, fails and retries on its own.
 - Search within a type. More results load as you scroll.
-- Details screen with artwork and description.
-- Loading, empty and error states with a retry button.
+- Details screen with the description, the credit and the licence.
+- Pictures only for artworks the museum marks as public domain.
 
 ## Requirements
 
 - Xcode 16 or later
 - iOS 16 or later
+- An internet connection. The app doesn't need a key.
 
 ## Getting started
 
@@ -34,22 +33,25 @@ open MarvelApp.xcodeproj
 
 Pick a simulator and press **Run**. Xcode downloads the only dependency, [SDWebImageSwiftUI](https://github.com/SDWebImage/SDWebImageSwiftUI), through Swift Package Manager. To run on a device, select your own team under *Signing & Capabilities*.
 
-The app shows up as **Comicverse**. The project, target and module are still named `MarvelApp`.
-
 ## Data source
 
-Marvel retired its public API (`gateway.marvel.com`) in late 2025, so the app ships with a small sample catalog in `MarvelApp/Resources/Catalog`. Text works offline. Artwork is downloaded from [superhero-api](https://github.com/akabab/superhero-api) and cached; comics, events, series and stories show the artwork of a related character.
+Everything comes from the [Art Institute of Chicago API](https://api.artic.edu/docs).
 
-To use a server that speaks the Marvel API format, fill in `CatalogAPI` in `Config/Info.plist`:
+- The museum asks apps to introduce themselves. The name and contact are in `MuseumAPI` in `Config/Info.plist`. **Change them if you fork this project.**
+- The museum allows 60 requests per minute without a key.
+- One search can show at most 1,000 results. The app stops there and says so.
+- Galleries are searched on the device, because the museum's search knows only some of them.
 
-| Key | Value |
-|---|---|
-| `BaseURL` | `https` URL, for example `https://example.com/v1/public`. Leave it empty to use the sample catalog. |
-| `PublicKey` | Public API key |
-| `Timestamp` | Timestamp used to create the hash |
-| `Hash` | MD5 of timestamp + private key + public key |
+### Credits and licences
 
-Never add the private key to the app, and don't commit real keys.
+| Content | Licence | Shown |
+|---|---|---|
+| Pictures | Public domain (CC0). Other artworks have a note instead of a picture. | On the featured slides and in the details |
+| Artwork descriptions | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Art Institute of Chicago | In the details |
+| Places | CC BY 4.0, with data from the Getty Thesaurus of Geographic Names (ODC Attribution License) | In the details |
+| Other data | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | In the details |
+
+Exhibition pictures come without licence information, so the app shows a neutral symbol instead. The recorded answers in `MarvelAppTests/Fixtures` are under the same licences.
 
 ## Architecture
 
@@ -68,9 +70,8 @@ flowchart LR
     end
     subgraph Data
         Repository[DefaultCatalogRepository] --> DataSource[CatalogDataSource protocol]
-        Bundled[BundledCatalogDataSource] -.-> DataSource
-        Remote[RemoteCatalogDataSource] -.-> DataSource
-        Remote --> HTTPClient[HTTPClient protocol]
+        Museum[MuseumCatalogDataSource] -.-> DataSource
+        Museum --> HTTPClient[HTTPClient protocol]
     end
     ViewModel --> UseCase
     UseCase --> RepositoryProtocol
@@ -89,7 +90,7 @@ Solid arrows mean "uses". Dotted arrows mean "implements".
 
 1. The view tells its view model that it appeared, or that the last item is visible.
 2. The view model runs `FetchCatalogUseCase`, which cleans the query and sets the page size.
-3. The repository asks the data source, maps DTOs to entities and delivers the page on the main queue.
+3. The data source asks the museum and maps DTOs to entities. The repository delivers the page on the main queue.
 4. The view model publishes the new state, and SwiftUI redraws the view.
 
 Starting a new search cancels the previous one, so a slow old response can't replace newer results.
@@ -100,7 +101,6 @@ Starting a new search cancels the previous one, so a slow old response can't rep
 |---|---|---|
 | MVVM | `HomeViewModel`, `SearchViewModel`, `DetailsViewModel` | Keeps screen logic out of views and testable |
 | Repository | `CatalogRepository` | Hides where the data comes from |
-| Strategy | `CatalogDataSource` | Swaps the sample catalog for a server without touching other code |
 | Use case | `FetchCatalogUseCase` | One place for the paging and query rules |
 | Dependency injection | `AppContainer` | Creates concrete types once and passes them in, with no singletons |
 | Router | `AppRouter` | Owns navigation, so screens don't create each other |
@@ -121,7 +121,7 @@ MarvelApp
 │   ├── Home            View and view model
 │   ├── Search          View and view model
 │   └── Details         View and view model
-└── Resources           Assets, colors, sample catalog
+└── Resources           Assets and colors
 ```
 
 ## Tests
@@ -133,10 +133,11 @@ xcodebuild test -project MarvelApp.xcodeproj -scheme MarvelApp \
   -destination 'platform=iOS Simulator,name=<simulator name>'
 ```
 
-| Target | Covers |
-|---|---|
-| `MarvelAppTests` | View models, router, use case, data sources, HTTP client and the sample catalog |
-| `MarvelAppUITests` | The main flow and paging. On a simulator it also refreshes `docs/screenshots`, which needs a connection for the artwork. |
+| Target | Covers | Connection |
+|---|---|---|
+| `MarvelAppTests` | View models, router, use case, HTTP client, and the data source with recorded real answers | Not needed |
+| `LiveMuseumTests` | The real API. Also renews the recordings. Skipped unless `LIVE_API_TESTS` is switched on in the scheme. | Needed |
+| `MarvelAppUITests` | The main flow and paging. Screenshots stay in the test report. | Needed |
 
 ## Code style
 
@@ -148,8 +149,4 @@ swiftlint --strict
 ```
 
 - Everything is `private` unless another type needs it. Classes are `final`.
-- Protocols have the plain name (`CatalogRepository`). Implementations say what makes them different (`DefaultCatalogRepository`, `RemoteCatalogDataSource`).
-
-## Disclaimer
-
-This is an unofficial, educational project. It is not affiliated with or endorsed by Marvel. Marvel names, characters and artwork belong to their owners.
+- Protocols have the plain name (`CatalogRepository`). Implementations say what makes them different (`DefaultCatalogRepository`, `MuseumCatalogDataSource`).

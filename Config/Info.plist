@@ -2,16 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CatalogAPI</key>
+	<key>MuseumAPI</key>
 	<dict>
+		<key>AppName</key>
+		<string>Hallwander</string>
 		<key>BaseURL</key>
-		<string></string>
-		<key>Hash</key>
-		<string></string>
-		<key>PublicKey</key>
-		<string></string>
-		<key>Timestamp</key>
-		<string></string>
+		<string>https://api.artic.edu/api/v1</string>
+		<key>Contact</key>
+		<string>https://github.com/muhammadHassanNawar/MarvelApp</string>
 	</dict>
 	<key>UILaunchScreen</key>
 	<dict>

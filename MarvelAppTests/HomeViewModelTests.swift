@@ -27,23 +27,23 @@ final class HomeViewModelTests: XCTestCase {
     func test_oneFailure_doesNotAffectOtherSections() throws {
         sut.loadIfNeeded()
 
-        try call(.comics).subject.send(completion: .failure(TestError()))
-        try call(.events).subject.send(CatalogPage(items: [.stub(1)], nextOffset: nil))
+        try call(.artists).subject.send(completion: .failure(TestError()))
+        try call(.exhibitions).subject.send(.stub([1]))
 
-        XCTAssertEqual(state(.comics), .failed(message: "Test failure"))
-        XCTAssertEqual(state(.events), .loaded([.stub(1)]))
-        XCTAssertEqual(state(.series), .loading)
+        XCTAssertEqual(state(.artists), .failed(message: "Test failure"))
+        XCTAssertEqual(state(.exhibitions), .loaded([.stub(1)]))
+        XCTAssertEqual(state(.places), .loading)
     }
 
     func test_retry_reloadsOnlyThatSection() throws {
         sut.loadIfNeeded()
-        try call(.comics).subject.send(completion: .failure(TestError()))
+        try call(.artists).subject.send(completion: .failure(TestError()))
 
-        sut.retry(.comics)
+        sut.retry(.artists)
 
-        XCTAssertEqual(state(.comics), .loading)
+        XCTAssertEqual(state(.artists), .loading)
         XCTAssertEqual(useCase.calls.count, CatalogCategory.allCases.count + 1)
-        XCTAssertEqual(useCase.calls.last?.category, .comics)
+        XCTAssertEqual(useCase.calls.last?.category, .artists)
     }
 
     func test_viewModel_isReleasedWhileLoading() {
@@ -54,6 +54,17 @@ final class HomeViewModelTests: XCTestCase {
         sut = nil
 
         XCTAssertNil(weakSUT)
+    }
+
+    func test_featured_hasOnlyArtworksWithPictures() throws {
+        sut.loadIfNeeded()
+        XCTAssertEqual(sut.featured, [])
+
+        let shown = (1...7).map { CatalogItem.stub($0, picture: .stub) }
+        let page = CatalogPage(items: [.stub(100)] + shown, nextOffset: nil, reachedLimit: false)
+        try call(.artworks).subject.send(page)
+
+        XCTAssertEqual(sut.featured.map(\.id), [1, 2, 3, 4, 5])
     }
 
     private func call(_ category: CatalogCategory) throws -> FetchCatalogUseCaseSpy.Call {

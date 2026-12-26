@@ -11,7 +11,7 @@ final class AppRouter: ObservableObject {
     /// Settable because `fullScreenCover` writes to it when it closes.
     @Published var presentedItem: CatalogItem?
 
-    func openSearch(category: CatalogCategory = .characters) {
+    func openSearch(category: CatalogCategory = .artworks) {
         // A fast double tap must not push the same screen twice.
         guard path.last != .search(category) else { return }
         path.append(.search(category))

@@ -1,32 +1,30 @@
 import Foundation
 
-/// Address and credentials of a server that speaks the Marvel Comics API format.
+/// Address of the museum API and how the app introduces itself to it.
 struct APIConfiguration: Equatable {
+    static let userAgentHeader = "AIC-User-Agent"
+
     let baseURL: URL
-    let publicKey: String
-    let hash: String
-    let timestamp: String
+    /// The museum asks every app for its name and a contact.
+    let userAgent: String
 }
 
 extension APIConfiguration {
-    /// Reads the `CatalogAPI` dictionary of Info.plist.
+    /// Reads the `MuseumAPI` dictionary of Info.plist, the only place that holds these values.
     init?(bundle: Bundle) {
-        self.init(dictionary: bundle.object(forInfoDictionaryKey: "CatalogAPI") as? [String: String] ?? [:])
+        self.init(dictionary: bundle.object(forInfoDictionaryKey: "MuseumAPI") as? [String: String] ?? [:])
     }
 
-    /// Fails unless `BaseURL` is a valid https address.
+    /// Fails without an https address, an app name and a contact.
     init?(dictionary: [String: String]) {
-        guard let value = dictionary["BaseURL"],
-              let url = URL(string: value),
+        guard let address = dictionary["BaseURL"],
+              let url = URL(string: address),
               url.scheme == "https",
-              url.host != nil
+              url.host != nil,
+              let name = dictionary["AppName"], !name.isEmpty,
+              let contact = dictionary["Contact"], !contact.isEmpty
         else { return nil }
 
-        self.init(
-            baseURL: url,
-            publicKey: dictionary["PublicKey"] ?? "",
-            hash: dictionary["Hash"] ?? "",
-            timestamp: dictionary["Timestamp"] ?? ""
-        )
+        self.init(baseURL: url, userAgent: "\(name) (\(contact))")
     }
 }

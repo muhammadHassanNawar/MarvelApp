@@ -18,12 +18,14 @@ Run on 2026-12-26 at commit `f20eb13`, Xcode, iPhone 18 Pro simulator, iOS 27.2.
 ## API facts, read from real answers on 2026-12-26
 
 - `artworks`, `agents`, `exhibitions`, `galleries` and `places` all answer `/search`.
-- Asking past 10,000 results returns status 403 with a JSON error, not an empty page.
+- The documentation says 10,000 results per search. The server refuses everything after 1,000 with status 403 and a JSON error.
+- `q` next to a filter only sorts: a word that doesn't exist still returns all 62,347 public domain artworks. A `bool` query with `multi_match` filters correctly.
+- `galleries/search` knows 19 of the 179 galleries. The plain `galleries` list has all of them.
 - `query[term][is_public_domain]=true`, `[artist_id]` and `[gallery_id]` filter artworks.
 - `exhibitions` has `artwork_ids`. Its `image_url` has no licence information.
 - `agents` includes organisations (`is_artist` is false for them).
 - `places` can have a negative id and repeated titles.
-- The firewall blocked requests from some clients. A request from the app itself is not tested yet.
+- The firewall blocked the desktop app's browser. Requests from the app in the simulator work: search, lists and pictures.
 
 ## Phase 1: content and name
 - [x] 1. Read the API documentation and one real answer for each type

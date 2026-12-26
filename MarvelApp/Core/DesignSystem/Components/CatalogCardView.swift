@@ -5,38 +5,33 @@ struct CatalogCardView: View {
     private let item: CatalogItem
     private let width: CGFloat?
     private let height: CGFloat
-    private let showsSummary: Bool
 
     /// Fixed size, for horizontal rows.
-    init(item: CatalogItem, size: CGSize, showsSummary: Bool = false) {
+    init(item: CatalogItem, size: CGSize) {
         self.item = item
         self.width = size.width
         self.height = size.height
-        self.showsSummary = showsSummary
     }
 
     /// Fills the available width, for grids.
-    init(item: CatalogItem, height: CGFloat, showsSummary: Bool = false) {
+    init(item: CatalogItem, height: CGFloat) {
         self.item = item
         self.width = nil
         self.height = height
-        self.showsSummary = showsSummary
     }
 
     var body: some View {
         Color.clear
             .frame(width: width, height: height)
             .frame(maxWidth: width == nil ? .infinity : nil)
-            // Aligned to the top, where the faces are in portrait artwork.
-            .overlay(alignment: .top) { RemoteImage(url: item.imageURL) }
+            .overlay { RemoteImage(url: item.picture?.thumbnail, symbol: item.category.symbol) }
             .overlay {
                 LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
             }
             .overlay(alignment: .bottomLeading) { texts }
             .clipShape(RoundedRectangle(cornerRadius: Dimensions.Radius.medium))
             .contentShape(RoundedRectangle(cornerRadius: Dimensions.Radius.medium))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(item.title)
+            .accessibilityElement(children: .combine)
     }
 
     private var texts: some View {
@@ -44,8 +39,8 @@ struct CatalogCardView: View {
             Text(item.title)
                 .font(.subheadline.bold())
                 .lineLimit(2)
-            if showsSummary, let summary = item.summary {
-                Text(summary)
+            if let subtitle = item.subtitle {
+                Text(subtitle)
                     .font(.caption)
                     .lineLimit(2)
             }

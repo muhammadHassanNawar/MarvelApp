@@ -1,7 +1,5 @@
-import Foundation
-
 enum Strings {
-    static let appName = "Comicverse"
+    static let appName = "Hallwander"
 
     enum General {
         static let retry = "Try again"
@@ -10,11 +8,17 @@ enum Strings {
     }
 
     enum Category {
-        static let characters = "Characters"
-        static let comics = "Comics"
-        static let events = "Events"
-        static let series = "Series"
-        static let stories = "Stories"
+        static let artworks = "Artworks"
+        static let artists = "Artists"
+        static let exhibitions = "Exhibitions"
+        static let galleries = "Galleries"
+        static let places = "Places"
+    }
+
+    enum Gallery {
+        static let closed = "closed"
+
+        static func floor(_ number: String) -> String { "Floor \(number)" }
     }
 
     enum Home {
@@ -28,10 +32,26 @@ enum Strings {
         static let type = "Type"
         static let chooseType = "Search type"
         static let noResults = "No results. Try another name or type."
+        static let reachedLimit = "The museum shows only the first 1,000 results. Search for something more specific to see others."
     }
 
     enum Details {
         static let noDescription = "No description available."
+        static let noPicture = "This artwork is not marked as public domain, so its picture is not shown."
+    }
+
+    enum Credits {
+        static let featured = "Art Institute of Chicago, public domain"
+        static let publicDomainPicture =
+            "Picture: Art Institute of Chicago, public domain ([CC0](https://creativecommons.org/publicdomain/zero/1.0/))."
+        static let artworkDescription =
+            "Description: Art Institute of Chicago, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Formatting removed."
+        static let openData =
+            "Data: Art Institute of Chicago ([CC0](https://creativecommons.org/publicdomain/zero/1.0/))."
+        static let places =
+            "Data: Art Institute of Chicago, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). "
+            + "Contains information from the J. Paul Getty Trust, Getty Research Institute, the Getty Thesaurus of Geographic Names, "
+            + "available under the [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/)."
     }
 
     enum Errors {

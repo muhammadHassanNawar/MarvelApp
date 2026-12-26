@@ -1,7 +1,5 @@
-import Foundation
-
 enum CatalogCategory: String, CaseIterable, Identifiable, Hashable {
-    case characters, comics, events, series, stories
+    case artworks, artists, exhibitions, galleries, places
 
     var id: Self { self }
 }

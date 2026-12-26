@@ -23,6 +23,8 @@ final class SearchViewModel: ObservableObject {
     @Published private(set) var items: [CatalogItem] = []
     @Published private(set) var state: State = .loading
     @Published private(set) var nextPageState: NextPageState = .idle
+    /// More results exist, but the museum doesn't let anyone read them.
+    @Published private(set) var reachedLimit = false
 
     private let fetchCatalog: FetchCatalogUseCase
     /// The query behind `items`. The text field can already hold something newer.
@@ -47,6 +49,7 @@ final class SearchViewModel: ObservableObject {
         items = []
         nextOffset = nil
         nextPageState = .idle
+        reachedLimit = false
         state = .loading
 
         request = fetchCatalog.execute(category: category, query: activeQuery, offset: 0)
@@ -99,6 +102,7 @@ private extension SearchViewModel {
         let newItems = page.items.filter { knownIDs.insert($0.id).inserted }
         items += newItems
         nextOffset = page.nextOffset
+        reachedLimit = page.reachedLimit
 
         // With nothing new on screen, no row would appear to ask for the next page.
         if newItems.isEmpty { loadNextPage() }

@@ -8,7 +8,7 @@ final class SearchViewModelTests: XCTestCase {
     override func setUp() {
         super.setUp()
         useCase = FetchCatalogUseCaseSpy()
-        sut = SearchViewModel(category: .characters, fetchCatalog: useCase)
+        sut = SearchViewModel(category: .artworks, fetchCatalog: useCase)
     }
 
     override func tearDown() {
@@ -52,9 +52,9 @@ final class SearchViewModelTests: XCTestCase {
         sut.loadIfNeeded()
         let old = useCase.calls[0].subject
 
-        sut.select(.comics)
+        sut.select(.artists)
         finishLast(with: [5], next: nil)
-        old.send(CatalogPage(items: [.stub(1)], nextOffset: nil))
+        old.send(.stub([1]))
 
         XCTAssertEqual(sut.items.map(\.id), [5])
     }
@@ -134,10 +134,22 @@ final class SearchViewModelTests: XCTestCase {
         XCTAssertEqual(useCase.calls.count, 3)
     }
 
+    func test_limit_isReported_andClearedByANewSearch() {
+        sut.loadIfNeeded()
+        useCase.calls.last?.subject.send(.stub([1], reachedLimit: true))
+        XCTAssertTrue(sut.reachedLimit)
+
+        sut.itemDidAppear(.stub(1))
+        XCTAssertEqual(useCase.calls.count, 1)
+
+        sut.search()
+        XCTAssertFalse(sut.reachedLimit)
+    }
+
     private func finishLast(with ids: [Int], next: Int?) {
         // Kept, because the page can start another call before this one completes.
         let subject = useCase.calls.last?.subject
-        subject?.send(CatalogPage(items: ids.map(CatalogItem.stub), nextOffset: next))
+        subject?.send(.stub(ids, next: next))
         subject?.send(completion: .finished)
     }
 }

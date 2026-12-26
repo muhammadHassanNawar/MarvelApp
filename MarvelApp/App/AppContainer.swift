@@ -1,15 +1,12 @@
+import Foundation
+
 /// Composition root: the only place that knows the concrete types behind each protocol.
 final class AppContainer {
     private let fetchCatalog: FetchCatalogUseCase
 
-    /// - Parameter api: Server to read from. Without one, the app uses the bundled catalog.
-    init(api: APIConfiguration?) {
-        let dataSource: CatalogDataSource
-        if let api {
-            dataSource = RemoteCatalogDataSource(client: URLSessionHTTPClient(), api: api)
-        } else {
-            dataSource = BundledCatalogDataSource()
-        }
+    init(api: APIConfiguration) {
+        RemoteImage.setUserAgent(api.userAgent)
+        let dataSource = MuseumCatalogDataSource(client: URLSessionHTTPClient(), api: api)
         fetchCatalog = DefaultFetchCatalogUseCase(repository: DefaultCatalogRepository(dataSource: dataSource))
     }
 

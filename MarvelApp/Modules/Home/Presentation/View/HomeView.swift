@@ -11,7 +11,9 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Dimensions.Spacing.large) {
-                ImageCarouselView(images: SlideshowImage.allCases)
+                if !viewModel.featured.isEmpty {
+                    FeaturedCarouselView(artworks: viewModel.featured, onSelect: router.openDetails)
+                }
 
                 ForEach(viewModel.sections) { section in
                     HomeSectionView(

@@ -1,6 +1,6 @@
 import XCTest
 
-/// Walks the main flow and refreshes the README screenshots in docs/screenshots.
+/// Walks the main flow against the real museum API. Screenshots are kept only in the test report.
 final class AppFlowUITests: XCTestCase {
     private let app = XCUIApplication()
 
@@ -10,47 +10,51 @@ final class AppFlowUITests: XCTestCase {
         app.launch()
     }
 
-    func test_browseSearchAndOpenDetails() throws {
-        XCTAssertTrue(app.buttons["home.item.1000"].waitForExistence(timeout: 10))
-        try capture("01-home")
+    func test_browseSearchAndOpenDetails() {
+        let firstArtwork = items("home.item.artworks.").firstMatch
+        XCTAssertTrue(firstArtwork.waitForExistence(timeout: 20))
+        XCTAssertTrue(items("home.featured.").firstMatch.exists)
+        attachScreenshot("home")
 
-        app.buttons["home.item.1000"].tap()
+        firstArtwork.tap()
         XCTAssertTrue(app.staticTexts["details.title"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["details.title"].label, "Iron Man")
-        try capture("02-details")
+        attachScreenshot("details")
         app.buttons["details.close"].tap()
 
         app.buttons["home.search"].tap()
-        XCTAssertTrue(app.buttons["search.item.1000"].waitForExistence(timeout: 5))
-        try capture("03-browse")
+        XCTAssertTrue(items("search.item.").firstMatch.waitForExistence(timeout: 20))
 
         let field = app.textFields["search.field"]
         field.tap()
-        field.typeText("spider\n")
-        XCTAssertTrue(app.buttons["search.item.1046"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["search.item.1000"].exists)
-        try capture("04-search")
+        field.typeText("monet water lilies\n")
+        XCTAssertTrue(app.buttons["search.item.16568"].waitForExistence(timeout: 20))
+        attachScreenshot("search")
 
         app.buttons["search.category"].tap()
-        XCTAssertTrue(app.buttons["category.comics"].waitForExistence(timeout: 5))
-        try capture("05-types")
-        app.buttons["category.comics"].tap()
-        XCTAssertTrue(app.buttons["search.item.2000"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["category.artists"].waitForExistence(timeout: 5))
+        attachScreenshot("types")
+        app.buttons["category.artists"].tap()
 
         swipeBack()
         XCTAssertTrue(app.buttons["home.search"].waitForExistence(timeout: 5))
     }
 
-    func test_scrolling_loadsEveryPage() {
+    func test_scrolling_loadsMorePages() {
         app.buttons["home.search"].tap()
-        XCTAssertTrue(app.buttons["search.item.1000"].waitForExistence(timeout: 5))
+        let results = items("search.item.")
+        XCTAssertTrue(results.firstMatch.waitForExistence(timeout: 20))
 
-        // The catalog has 60 characters, in three pages.
-        let last = app.buttons["search.item.1059"]
-        for _ in 0..<30 where !last.exists {
-            app.swipeUp(velocity: .fast)
+        // One page has 20 items, so more than 40 means that at least three pages were loaded.
+        var seen: Set<String> = []
+        for _ in 0..<40 where seen.count <= 40 {
+            seen.formUnion(results.allElementsBoundByIndex.map(\.identifier))
+            app.swipeUp()
         }
-        XCTAssertTrue(last.exists)
+        XCTAssertGreaterThan(seen.count, 40)
+    }
+
+    private func items(_ prefix: String) -> XCUIElementQuery {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
     }
 
     private func swipeBack() {
@@ -59,28 +63,12 @@ final class AppFlowUITests: XCTestCase {
         edge.press(forDuration: 0.1, thenDragTo: center)
     }
 
-    private func capture(_ name: String) throws {
-        // Lets remote artwork and transitions settle.
+    private func attachScreenshot(_ name: String) {
+        // Lets pictures and transitions settle.
         Thread.sleep(forTimeInterval: 3)
-        let screenshot = XCUIScreen.main.screenshot()
-        let attachment = XCTAttachment(screenshot: screenshot)
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
-
-        #if targetEnvironment(simulator)
-        let folder = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("docs/screenshots")
-        // Half of a 3x screen: sharp enough for the README and much lighter in git.
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1.5
-        format.opaque = true
-        let image = screenshot.image
-        let data = UIGraphicsImageRenderer(size: image.size, format: format).pngData { _ in
-            image.draw(in: CGRect(origin: .zero, size: image.size))
-        }
-        try data.write(to: folder.appendingPathComponent("\(name).png"))
-        #endif
     }
 }

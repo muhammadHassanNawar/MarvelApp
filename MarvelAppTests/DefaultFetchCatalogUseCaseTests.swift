@@ -19,15 +19,15 @@ final class DefaultFetchCatalogUseCaseTests: XCTestCase {
     }
 
     func test_query_isTrimmed() {
-        _ = sut.execute(category: .comics, query: "  hulk \n", offset: 20)
+        _ = sut.execute(category: .artworks, query: "  monet \n", offset: 20)
 
-        XCTAssertEqual(repository.calls, [.init(category: .comics, query: "hulk", offset: 20, limit: 20)])
+        XCTAssertEqual(repository.calls, [.init(category: .artworks, query: "monet", offset: 20, limit: 20)])
     }
 
     func test_blankQuery_andNegativeOffset_areNormalized() {
-        _ = sut.execute(category: .events, query: "   ", offset: -5)
+        _ = sut.execute(category: .places, query: "   ", offset: -5)
 
-        XCTAssertEqual(repository.calls, [.init(category: .events, query: nil, offset: 0, limit: 20)])
+        XCTAssertEqual(repository.calls, [.init(category: .places, query: nil, offset: 0, limit: 20)])
     }
 }
 

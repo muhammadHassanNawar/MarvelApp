@@ -22,12 +22,11 @@ enum Dimensions {
         static let standard = CGSize(width: 184, height: 168)
         static let badgeSize: CGFloat = 84
         static let rowMinHeight: CGFloat = 120
-        static let placeholderLogoSize: CGFloat = 72
     }
 
     enum Home {
         static let logoSize: CGFloat = 40
-        static let carouselHeight: CGFloat = 200
+        static let carouselHeight: CGFloat = 240
         static let carouselIndicatorHeight: CGFloat = 36
     }
 
@@ -38,7 +37,6 @@ enum Dimensions {
     }
 
     enum Details {
-        static let imageRatio: CGFloat = 2 / 3
-        static let imageMaxWidth: CGFloat = 260
+        static let imageMaxWidth: CGFloat = 340
     }
 }

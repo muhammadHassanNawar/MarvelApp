@@ -51,7 +51,7 @@ private extension HomeSectionView {
                 ForEach(items) { item in
                     Button { onSelect(item) } label: { card(for: item) }
                         .buttonStyle(.plain)
-                        .accessibilityIdentifier("home.item.\(item.id)")
+                        .accessibilityIdentifier("home.item.\(item.category.rawValue).\(item.id)")
                 }
             }
             .padding(.horizontal, Dimensions.Spacing.medium)
@@ -61,10 +61,10 @@ private extension HomeSectionView {
     @ViewBuilder
     func card(for item: CatalogItem) -> some View {
         switch section.category {
-        case .characters: CatalogCardView(item: item, size: Dimensions.Card.wide)
-        case .comics: CatalogCardView(item: item, size: Dimensions.Card.poster, showsSummary: true)
-        case .events, .series: CatalogCardView(item: item, size: Dimensions.Card.standard)
-        case .stories: StoryBadgeView(item: item)
+        case .artworks: CatalogCardView(item: item, size: Dimensions.Card.poster)
+        case .artists: ArtistBadgeView(item: item)
+        case .exhibitions: CatalogCardView(item: item, size: Dimensions.Card.standard)
+        case .galleries, .places: CatalogCardView(item: item, size: Dimensions.Card.wide)
         }
     }
 }

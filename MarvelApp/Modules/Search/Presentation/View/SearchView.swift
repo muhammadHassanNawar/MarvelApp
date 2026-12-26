@@ -119,7 +119,7 @@ private extension SearchView {
             LazyVGrid(columns: columns, spacing: Dimensions.Spacing.compact) {
                 ForEach(viewModel.items) { item in
                     Button { router.openDetails(item) } label: {
-                        CatalogCardView(item: item, height: Dimensions.Search.cardHeight, showsSummary: true)
+                        CatalogCardView(item: item, height: Dimensions.Search.cardHeight)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("search.item.\(item.id)")
@@ -136,6 +136,10 @@ private extension SearchView {
     @ViewBuilder
     var nextPageRow: some View {
         switch viewModel.nextPageState {
+        case .idle where viewModel.reachedLimit:
+            MessageView(message: Strings.Search.reachedLimit, color: .Text.primary)
+                .padding(.bottom, Dimensions.Spacing.large)
+                .accessibilityIdentifier("search.limit")
         case .idle:
             EmptyView()
         case .loading:

@@ -10,7 +10,6 @@ final class DefaultCatalogRepository: CatalogRepository {
 
     func fetchPage(category: CatalogCategory, query: String?, offset: Int, limit: Int) -> AnyPublisher<CatalogPage, Error> {
         dataSource.fetchPage(category: category, query: query, offset: offset, limit: limit)
-            .map(\.domain)
             .receive(on: DispatchQueue.main)
             .eraseToAnyPublisher()
     }

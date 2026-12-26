@@ -1,12 +1,11 @@
 import SwiftUI
 
-struct StoryBadgeView: View {
+struct ArtistBadgeView: View {
     let item: CatalogItem
 
     var body: some View {
         VStack(spacing: Dimensions.Spacing.small) {
-            Color.clear
-                .overlay(alignment: .top) { RemoteImage(url: item.imageURL) }
+            RemoteImage(url: item.picture?.thumbnail, symbol: item.category.symbol)
                 .frame(width: Dimensions.Card.badgeSize, height: Dimensions.Card.badgeSize)
                 .clipShape(Circle())
                 .overlay { Circle().strokeBorder(.white, lineWidth: 3) }
@@ -18,7 +17,6 @@ struct StoryBadgeView: View {
                 .lineLimit(2, reservesSpace: true)
         }
         .frame(width: Dimensions.Card.badgeSize + Dimensions.Spacing.medium)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(item.title)
+        .accessibilityElement(children: .combine)
     }
 }

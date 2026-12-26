@@ -5,6 +5,14 @@ import Foundation
 final class HomeViewModel: ObservableObject {
     @Published private(set) var sections = CatalogCategory.allCases.map { HomeSection(category: $0, state: .loading) }
 
+    /// Artworks for the top of the screen. Only those with a picture the app may show.
+    var featured: [CatalogItem] {
+        guard case .loaded(let artworks) = sections.first(where: { $0.category == .artworks })?.state else { return [] }
+        return Array(artworks.filter { $0.picture != nil }.prefix(Self.featuredCount))
+    }
+
+    private static let featuredCount = 5
+
     private let fetchCatalog: FetchCatalogUseCase
     private var requests: [CatalogCategory: AnyCancellable] = [:]
 
