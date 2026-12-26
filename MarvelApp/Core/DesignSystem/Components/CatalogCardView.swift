@@ -24,7 +24,7 @@ struct CatalogCardView: View {
         Color.clear
             .frame(width: width, height: height)
             .frame(maxWidth: width == nil ? .infinity : nil)
-            .overlay { RemoteImage(url: item.picture?.thumbnail, symbol: item.category.symbol) }
+            .overlay { RemoteImage(url: item.picture?.thumbnail, symbol: item.category.symbol, symbolAlignment: .top) }
             .overlay {
                 LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
             }

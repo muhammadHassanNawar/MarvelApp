@@ -29,9 +29,9 @@ final class SearchViewModelTests: XCTestCase {
         sut.loadIfNeeded()
         finishLast(with: [1, 2], next: nil)
 
-        sut.searchText = "hulk"
+        sut.searchText = "monet"
         sut.search()
-        XCTAssertEqual(useCase.calls.last?.query, "hulk")
+        XCTAssertEqual(useCase.calls.last?.query, "monet")
         finishLast(with: [9], next: nil)
 
         XCTAssertEqual(sut.items.map(\.id), [9])
@@ -90,14 +90,14 @@ final class SearchViewModelTests: XCTestCase {
     }
 
     func test_nextPage_usesSubmittedQuery_notDraftText() {
-        sut.searchText = "spider"
+        sut.searchText = "water"
         sut.search()
         finishLast(with: [1], next: 20)
 
-        sut.searchText = "spider-w"
+        sut.searchText = "water l"
         sut.itemDidAppear(.stub(1))
 
-        XCTAssertEqual(useCase.calls.last?.query, "spider")
+        XCTAssertEqual(useCase.calls.last?.query, "water")
     }
 
     func test_nextPageFailure_keepsItemsAndCanRetry() {

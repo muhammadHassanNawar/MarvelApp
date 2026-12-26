@@ -7,6 +7,8 @@ import SwiftUI
 struct RemoteImage: View {
     let url: URL?
     let symbol: Image
+    /// Cards move the symbol up, away from their text.
+    var symbolAlignment: Alignment = .center
 
     /// Pictures come from the museum too, so they carry the same introduction as the API requests.
     static func setUserAgent(_ userAgent: String) {
@@ -19,11 +21,12 @@ struct RemoteImage: View {
                 .resizable()
                 .scaledToFill()
         } placeholder: {
-            ZStack {
+            ZStack(alignment: symbolAlignment) {
                 LinearGradient.placeholder
                 symbol
                     .font(.largeTitle)
                     .foregroundColor(.white.opacity(0.6))
+                    .padding(Dimensions.Spacing.medium)
             }
         }
         .accessibilityHidden(true)

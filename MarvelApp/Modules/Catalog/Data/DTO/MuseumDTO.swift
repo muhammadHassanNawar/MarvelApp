@@ -135,7 +135,7 @@ private extension String {
             text = text.replacingOccurrences(of: entity, with: entities[entity] ?? "")
         }
         return text
-            .replacingOccurrences(of: "\n[ \n]*\n", with: "\n\n", options: .regularExpression)
+            .replacingOccurrences(of: "\\s*\\n\\s*", with: "\n\n", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }

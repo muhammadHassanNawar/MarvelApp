@@ -27,6 +27,8 @@ struct DetailsView: View {
             }
             .foregroundColor(.white)
             .padding(.horizontal, Dimensions.Spacing.small)
+            // Same gradient as the screen, so text disappears under the button while scrolling.
+            .background(BrandBackground())
         }
     }
 }

@@ -29,17 +29,19 @@ Run on 2026-12-26 at commit `f20eb13`, Xcode, iPhone 18 Pro simulator, iOS 27.2.
 
 ## Phase 1: content and name
 - [x] 1. Read the API documentation and one real answer for each type
-- [ ] 1. Contact address for the AIC-User-Agent header (owner)
-- [ ] 1. Request from the app in the simulator succeeds
-- [ ] 1. Final choice of source (owner)
-- [ ] 2. Name (owner)
-- [ ] 3. No Marvel names, pictures, logo or sample files left
+- [x] 1. Contact for the AIC-User-Agent header: repository link, in `Config/Info.plist`
+- [x] 1. Search, lists and a picture work from the app in the simulator
+- [x] 1. Source: Art Institute of Chicago
+- [x] 2. Name: Hallwander. Check the App Store again before the full rename in phase 6
+- [x] 3. No Marvel pictures, logo or sample files left. No Marvel names, except "MarvelApp" in project, target, module, bundle ID and repository link until phase 6
+- [x] 4. Result limit, organisations, exhibitions and picture rights tested
+- [x] 5. UI tests don't write into the repository
 
 ## Phase 2: bugs
-- [ ] 1. Stories search ignores the text
-- [ ] 2. Sample and live search differ
-- [ ] 3. Raw connection messages
-- [ ] 4. Home cannot refresh
+- [x] 1. Every type searches by text (fixed in phase 1)
+- [x] 2. No sample catalog, tests use recorded real answers (fixed in phase 1)
+- [ ] 3. Raw connection messages (expected failure in `KnownBugTests`)
+- [ ] 4. Home cannot refresh (expected failure in `KnownBugTests`)
 - [ ] 5. Old key in the history (see phase 6)
 
 ## Phase 3: simpler and modern code
