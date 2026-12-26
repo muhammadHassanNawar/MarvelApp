@@ -32,8 +32,8 @@ Run on 2026-12-26 at commit `f20eb13`, Xcode, iPhone 18 Pro simulator, iOS 27.2.
 - [x] 1. Contact for the AIC-User-Agent header: repository link, in `Config/Info.plist`
 - [x] 1. Search, lists and a picture work from the app in the simulator
 - [x] 1. Source: Art Institute of Chicago
-- [x] 2. Name: Hallwander. Check the App Store again before the full rename in phase 6
-- [x] 3. No Marvel pictures, logo or sample files left. No Marvel names, except "MarvelApp" in project, target, module, bundle ID and repository link until phase 6
+- [x] 2. Name: Hallwander
+- [x] 3. No pictures, logo or sample files of the old app left. Project, targets, module, bundle IDs and repository renamed to Hallwander
 - [x] 4. Result limit, organisations, exhibitions and picture rights tested
 - [x] 5. UI tests don't write into the repository
 
@@ -73,7 +73,7 @@ Run on 2026-12-26 at commit `f20eb13`, Xcode, iPhone 18 Pro simulator, iOS 27.2.
 - [ ] 10. Speed
 
 ## Phase 6: README and repository
-- [ ] 1. One name everywhere
+- [x] 1. One name everywhere
 - [ ] 2. Clean folder and steps for a new repository
 - [ ] 3. App icon
 - [ ] 4. Screenshots and video

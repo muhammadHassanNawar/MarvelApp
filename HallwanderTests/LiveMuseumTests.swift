@@ -1,5 +1,5 @@
 import Combine
-@testable import MarvelApp
+@testable import Hallwander
 import XCTest
 
 /// Talks to the real museum API and renews the recordings the other tests use.

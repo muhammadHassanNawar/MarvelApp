@@ -16,39 +16,39 @@
 			containerPortal = C00000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = C00000000000000000000014;
-			remoteInfo = MarvelApp;
+			remoteInfo = Hallwander;
 		};
 		C00000000000000000000048 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C00000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = C00000000000000000000014;
-			remoteInfo = MarvelApp;
+			remoteInfo = Hallwander;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		C00000000000000000000004 /* MarvelApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarvelApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C00000000000000000000005 /* MarvelAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MarvelAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		C00000000000000000000006 /* MarvelAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MarvelAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C00000000000000000000004 /* Hallwander.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hallwander.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C00000000000000000000005 /* HallwanderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HallwanderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C00000000000000000000006 /* HallwanderUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HallwanderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C00000000000000000000050 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		C00000000000000000000051 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		C00000000000000000000007 /* MarvelApp */ = {
+		C00000000000000000000007 /* Hallwander */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MarvelApp;
+			path = Hallwander;
 			sourceTree = "<group>";
 		};
-		C00000000000000000000008 /* MarvelAppTests */ = {
+		C00000000000000000000008 /* HallwanderTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MarvelAppTests;
+			path = HallwanderTests;
 			sourceTree = "<group>";
 		};
-		C00000000000000000000009 /* MarvelAppUITests */ = {
+		C00000000000000000000009 /* HallwanderUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MarvelAppUITests;
+			path = HallwanderUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -84,9 +84,9 @@
 			children = (
 				C00000000000000000000050 /* README.md */,
 				C0000000000000000000000A /* Config */,
-				C00000000000000000000007 /* MarvelApp */,
-				C00000000000000000000008 /* MarvelAppTests */,
-				C00000000000000000000009 /* MarvelAppUITests */,
+				C00000000000000000000007 /* Hallwander */,
+				C00000000000000000000008 /* HallwanderTests */,
+				C00000000000000000000009 /* HallwanderUITests */,
 				C00000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -94,9 +94,9 @@
 		C00000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C00000000000000000000004 /* MarvelApp.app */,
-				C00000000000000000000005 /* MarvelAppTests.xctest */,
-				C00000000000000000000006 /* MarvelAppUITests.xctest */,
+				C00000000000000000000004 /* Hallwander.app */,
+				C00000000000000000000005 /* HallwanderTests.xctest */,
+				C00000000000000000000006 /* HallwanderUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -112,9 +112,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		C00000000000000000000014 /* MarvelApp */ = {
+		C00000000000000000000014 /* Hallwander */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C00000000000000000000023 /* Build configuration list for PBXNativeTarget "MarvelApp" */;
+			buildConfigurationList = C00000000000000000000023 /* Build configuration list for PBXNativeTarget "Hallwander" */;
 			buildPhases = (
 				C00000000000000000000064 /* Sources */,
 				C00000000000000000000065 /* Frameworks */,
@@ -125,19 +125,19 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				C00000000000000000000007 /* MarvelApp */,
+				C00000000000000000000007 /* Hallwander */,
 			);
-			name = MarvelApp;
+			name = Hallwander;
 			packageProductDependencies = (
 				C0000000000000000000003D /* SDWebImageSwiftUI */,
 			);
-			productName = MarvelApp;
-			productReference = C00000000000000000000004 /* MarvelApp.app */;
+			productName = Hallwander;
+			productReference = C00000000000000000000004 /* Hallwander.app */;
 			productType = "com.apple.product-type.application";
 		};
-		C00000000000000000000015 /* MarvelAppTests */ = {
+		C00000000000000000000015 /* HallwanderTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C00000000000000000000026 /* Build configuration list for PBXNativeTarget "MarvelAppTests" */;
+			buildConfigurationList = C00000000000000000000026 /* Build configuration list for PBXNativeTarget "HallwanderTests" */;
 			buildPhases = (
 				C0000000000000000000006E /* Sources */,
 				C0000000000000000000006F /* Frameworks */,
@@ -149,18 +149,18 @@
 				C0000000000000000000004C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				C00000000000000000000008 /* MarvelAppTests */,
+				C00000000000000000000008 /* HallwanderTests */,
 			);
-			name = MarvelAppTests;
+			name = HallwanderTests;
 			packageProductDependencies = (
 			);
-			productName = MarvelAppTests;
-			productReference = C00000000000000000000005 /* MarvelAppTests.xctest */;
+			productName = HallwanderTests;
+			productReference = C00000000000000000000005 /* HallwanderTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		C00000000000000000000016 /* MarvelAppUITests */ = {
+		C00000000000000000000016 /* HallwanderUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C00000000000000000000029 /* Build configuration list for PBXNativeTarget "MarvelAppUITests" */;
+			buildConfigurationList = C00000000000000000000029 /* Build configuration list for PBXNativeTarget "HallwanderUITests" */;
 			buildPhases = (
 				C00000000000000000000078 /* Sources */,
 				C00000000000000000000079 /* Frameworks */,
@@ -172,13 +172,13 @@
 				C0000000000000000000004D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				C00000000000000000000009 /* MarvelAppUITests */,
+				C00000000000000000000009 /* HallwanderUITests */,
 			);
-			name = MarvelAppUITests;
+			name = HallwanderUITests;
 			packageProductDependencies = (
 			);
-			productName = MarvelAppUITests;
-			productReference = C00000000000000000000006 /* MarvelAppUITests.xctest */;
+			productName = HallwanderUITests;
+			productReference = C00000000000000000000006 /* HallwanderUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -198,7 +198,7 @@
 					};
 				};
 			};
-			buildConfigurationList = C00000000000000000000020 /* Build configuration list for PBXProject "MarvelApp" */;
+			buildConfigurationList = C00000000000000000000020 /* Build configuration list for PBXProject "Hallwander" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -215,9 +215,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				C00000000000000000000014 /* MarvelApp */,
-				C00000000000000000000015 /* MarvelAppTests */,
-				C00000000000000000000016 /* MarvelAppUITests */,
+				C00000000000000000000014 /* Hallwander */,
+				C00000000000000000000015 /* HallwanderTests */,
+				C00000000000000000000016 /* HallwanderUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -273,12 +273,12 @@
 /* Begin PBXTargetDependency section */
 		C0000000000000000000004C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = C00000000000000000000014 /* MarvelApp */;
+			target = C00000000000000000000014 /* Hallwander */;
 			targetProxy = C00000000000000000000047 /* PBXContainerItemProxy */;
 		};
 		C0000000000000000000004D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = C00000000000000000000014 /* MarvelApp */;
+			target = C00000000000000000000014 /* Hallwander */;
 			targetProxy = C00000000000000000000048 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -353,7 +353,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = M.MarvelApp;
+				PRODUCT_BUNDLE_IDENTIFIER = M.Hallwander;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -373,7 +373,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = M.MarvelApp;
+				PRODUCT_BUNDLE_IDENTIFIER = M.Hallwander;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -384,9 +384,9 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = M.MarvelAppTests;
+				PRODUCT_BUNDLE_IDENTIFIER = M.HallwanderTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MarvelApp.app/MarvelApp";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hallwander.app/Hallwander";
 			};
 			name = Debug;
 		};
@@ -396,9 +396,9 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = M.MarvelAppTests;
+				PRODUCT_BUNDLE_IDENTIFIER = M.HallwanderTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MarvelApp.app/MarvelApp";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hallwander.app/Hallwander";
 			};
 			name = Release;
 		};
@@ -407,9 +407,9 @@
 			buildSettings = {
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = M.MarvelAppUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = M.HallwanderUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_TARGET_NAME = MarvelApp;
+				TEST_TARGET_NAME = Hallwander;
 			};
 			name = Debug;
 		};
@@ -418,16 +418,16 @@
 			buildSettings = {
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = M.MarvelAppUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = M.HallwanderUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_TARGET_NAME = MarvelApp;
+				TEST_TARGET_NAME = Hallwander;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C00000000000000000000020 /* Build configuration list for PBXProject "MarvelApp" */ = {
+		C00000000000000000000020 /* Build configuration list for PBXProject "Hallwander" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C0000000000000000000001E /* Debug */,
@@ -436,7 +436,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C00000000000000000000023 /* Build configuration list for PBXNativeTarget "MarvelApp" */ = {
+		C00000000000000000000023 /* Build configuration list for PBXNativeTarget "Hallwander" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C00000000000000000000021 /* Debug */,
@@ -445,7 +445,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C00000000000000000000026 /* Build configuration list for PBXNativeTarget "MarvelAppTests" */ = {
+		C00000000000000000000026 /* Build configuration list for PBXNativeTarget "HallwanderTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C00000000000000000000024 /* Debug */,
@@ -454,7 +454,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C00000000000000000000029 /* Build configuration list for PBXNativeTarget "MarvelAppUITests" */ = {
+		C00000000000000000000029 /* Build configuration list for PBXNativeTarget "HallwanderUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C00000000000000000000027 /* Debug */,

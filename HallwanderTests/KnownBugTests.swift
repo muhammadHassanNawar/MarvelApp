@@ -1,4 +1,4 @@
-@testable import MarvelApp
+@testable import Hallwander
 import XCTest
 
 /// One test per bug from phase 2 of docs/IMPROVEMENT_PLAN.md. All of them failed on the old code (commit 8093003).

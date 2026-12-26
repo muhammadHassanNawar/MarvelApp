@@ -1,6 +1,6 @@
 import Combine
 import Foundation
-@testable import MarvelApp
+@testable import Hallwander
 
 /// Hands each request to the test, which decides when and how it finishes.
 final class FetchCatalogUseCaseSpy: FetchCatalogUseCase {

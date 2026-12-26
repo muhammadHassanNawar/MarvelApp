@@ -3,7 +3,7 @@
    <BuildAction parallelizeBuildables = "YES" buildImplicitDependencies = "YES">
       <BuildActionEntries>
          <BuildActionEntry buildForTesting = "YES" buildForRunning = "YES" buildForProfiling = "YES" buildForArchiving = "YES" buildForAnalyzing = "YES">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000014" BuildableName = "MarvelApp.app" BlueprintName = "MarvelApp" ReferencedContainer = "container:MarvelApp.xcodeproj"></BuildableReference>
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000014" BuildableName = "Hallwander.app" BlueprintName = "Hallwander" ReferencedContainer = "container:Hallwander.xcodeproj"></BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
@@ -13,21 +13,21 @@
       </EnvironmentVariables>
       <Testables>
          <TestableReference skipped = "NO">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000015" BuildableName = "MarvelAppTests.xctest" BlueprintName = "MarvelAppTests" ReferencedContainer = "container:MarvelApp.xcodeproj"></BuildableReference>
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000015" BuildableName = "HallwanderTests.xctest" BlueprintName = "HallwanderTests" ReferencedContainer = "container:Hallwander.xcodeproj"></BuildableReference>
          </TestableReference>
          <TestableReference skipped = "NO">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000016" BuildableName = "MarvelAppUITests.xctest" BlueprintName = "MarvelAppUITests" ReferencedContainer = "container:MarvelApp.xcodeproj"></BuildableReference>
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000016" BuildableName = "HallwanderUITests.xctest" BlueprintName = "HallwanderUITests" ReferencedContainer = "container:Hallwander.xcodeproj"></BuildableReference>
          </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle = "0" useCustomWorkingDirectory = "NO" ignoresPersistentStateOnLaunch = "NO" debugDocumentVersioning = "YES" debugServiceExtension = "internal" allowLocationSimulation = "YES">
       <BuildableProductRunnable runnableDebuggingMode = "0">
-         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000014" BuildableName = "MarvelApp.app" BlueprintName = "MarvelApp" ReferencedContainer = "container:MarvelApp.xcodeproj"></BuildableReference>
+         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000014" BuildableName = "Hallwander.app" BlueprintName = "Hallwander" ReferencedContainer = "container:Hallwander.xcodeproj"></BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
    <ProfileAction buildConfiguration = "Release" shouldUseLaunchSchemeArgsEnv = "YES" savedToolIdentifier = "" useCustomWorkingDirectory = "NO" debugDocumentVersioning = "YES">
       <BuildableProductRunnable runnableDebuggingMode = "0">
-         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000014" BuildableName = "MarvelApp.app" BlueprintName = "MarvelApp" ReferencedContainer = "container:MarvelApp.xcodeproj"></BuildableReference>
+         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "C00000000000000000000014" BuildableName = "Hallwander.app" BlueprintName = "Hallwander" ReferencedContainer = "container:Hallwander.xcodeproj"></BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
    <AnalyzeAction buildConfiguration = "Debug"></AnalyzeAction>

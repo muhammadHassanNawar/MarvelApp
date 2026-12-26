@@ -1,5 +1,5 @@
 import Combine
-@testable import MarvelApp
+@testable import Hallwander
 import XCTest
 
 final class DefaultFetchCatalogUseCaseTests: XCTestCase {

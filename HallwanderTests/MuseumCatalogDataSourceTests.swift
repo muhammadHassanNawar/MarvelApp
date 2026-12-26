@@ -1,4 +1,4 @@
-@testable import MarvelApp
+@testable import Hallwander
 import XCTest
 
 /// Uses recorded real answers, so no test here needs a connection.

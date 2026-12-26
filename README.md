@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="MarvelApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="120" alt="Hallwander app icon">
+  <img src="Hallwander/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="120" alt="Hallwander app icon">
 </p>
 
 <h1 align="center">Hallwander</h1>
@@ -8,7 +8,7 @@ An iOS app for exploring the open collection of the Art Institute of Chicago: ar
 
 Hallwander is an independent project. It is not an official app of the Art Institute of Chicago and is not endorsed by it.
 
-> This version is work in progress. The project, target and module are still named `MarvelApp`, from an older version of this app. Screenshots will follow with the final design.
+> This version is work in progress. Screenshots will follow with the final design.
 
 ## Features
 
@@ -26,9 +26,9 @@ Hallwander is an independent project. It is not an official app of the Art Insti
 ## Getting started
 
 ```bash
-git clone https://github.com/muhammadHassanNawar/MarvelApp.git
-cd MarvelApp
-open MarvelApp.xcodeproj
+git clone https://github.com/muhammadHassanNawar/Hallwander.git
+cd Hallwander
+open Hallwander.xcodeproj
 ```
 
 Pick a simulator and press **Run**. Xcode downloads the only dependency, [SDWebImageSwiftUI](https://github.com/SDWebImage/SDWebImageSwiftUI), through Swift Package Manager. To run on a device, select your own team under *Signing & Capabilities*.
@@ -51,7 +51,7 @@ Everything comes from the [Art Institute of Chicago API](https://api.artic.edu/d
 | Places | CC BY 4.0, with data from the Getty Thesaurus of Geographic Names (ODC Attribution License) | In the details |
 | Other data | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | In the details |
 
-Exhibition pictures come without licence information, so the app shows a neutral symbol instead. The recorded answers in `MarvelAppTests/Fixtures` are under the same licences.
+Exhibition pictures come without licence information, so the app shows a neutral symbol instead. The recorded answers in `HallwanderTests/Fixtures` are under the same licences.
 
 ## Architecture
 
@@ -110,7 +110,7 @@ Starting a new search cancels the previous one, so a slow old response can't rep
 ### Project structure
 
 ```
-MarvelApp
+Hallwander
 ├── App                 Entry point, AppContainer, AppRouter, RootView
 ├── Core
 │   ├── Constants       User-facing strings
@@ -129,15 +129,15 @@ MarvelApp
 Press **⌘U**, or run:
 
 ```bash
-xcodebuild test -project MarvelApp.xcodeproj -scheme MarvelApp \
+xcodebuild test -project Hallwander.xcodeproj -scheme Hallwander \
   -destination 'platform=iOS Simulator,name=<simulator name>'
 ```
 
 | Target | Covers | Connection |
 |---|---|---|
-| `MarvelAppTests` | View models, router, use case, HTTP client, and the data source with recorded real answers | Not needed |
+| `HallwanderTests` | View models, router, use case, HTTP client, and the data source with recorded real answers | Not needed |
 | `LiveMuseumTests` | The real API. Also renews the recordings. Skipped unless `LIVE_API_TESTS` is switched on in the scheme. | Needed |
-| `MarvelAppUITests` | The main flow and paging. Screenshots stay in the test report. | Needed |
+| `HallwanderUITests` | The main flow and paging. Screenshots stay in the test report. | Needed |
 
 ## Code style
 

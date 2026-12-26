@@ -1,4 +1,4 @@
-@testable import MarvelApp
+@testable import Hallwander
 import XCTest
 
 final class HomeViewModelTests: XCTestCase {

@@ -1,7 +1,7 @@
 included:
-  - MarvelApp
-  - MarvelAppTests
-  - MarvelAppUITests
+  - Hallwander
+  - HallwanderTests
+  - HallwanderUITests
 
 opt_in_rules:
   - array_init
